@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Header from '../components/Header';
+import { activityAPI } from '../services/api';
 import '../styles/App.css';
 
 const Approvals = () => {
@@ -40,8 +41,10 @@ const Approvals = () => {
                     setPendingBeneficiaries(data.data.beneficiaries || []);
                 }
             } else if (activeTab === 'activities') {
-                // TODO: Fetch pending activities when endpoint is created
-                setPendingActivities([]);
+                const response = await activityAPI.getAll({ status: 'Pending Approval' });
+                if (response.data.success) {
+                    setPendingActivities(response.data.data.activities || []);
+                }
             } else if (activeTab === 'programs') {
                 const response = await fetch('/api/v1/programs?status=Pending Approval', { headers });
                 const data = await response.json();

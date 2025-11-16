@@ -10,6 +10,9 @@ import BeneficiaryDetails from './pages/BeneficiaryDetails';
 import ProgramList from './pages/ProgramList';
 import ProgramForm from './pages/ProgramForm';
 import ProgramDetails from './pages/ProgramDetails';
+import ActivityList from './pages/ActivityList';
+import ActivityForm from './pages/ActivityForm';
+import ActivityDetails from './pages/ActivityDetails';
 import Approvals from './pages/Approvals';
 import './styles/App.css';
 
@@ -124,6 +127,40 @@ function App() {
                     }
                 />
 
+                {/* Activity Routes */}
+                <Route
+                    path="/activities"
+                    element={
+                        <ProtectedRoute>
+                            <ActivityList />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/activities/create"
+                    element={
+                        <ProtectedRoute>
+                            <ActivityForm />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/activities/edit/:id"
+                    element={
+                        <ProtectedRoute>
+                            <ActivityForm />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/activities/:id"
+                    element={
+                        <ProtectedRoute>
+                            <ActivityDetails />
+                        </ProtectedRoute>
+                    }
+                />
+
                 {/* Approvals Page */}
                 <Route
                     path="/approvals"
@@ -135,14 +172,6 @@ function App() {
                 />
 
                 {/* Placeholder routes for other pages */}
-                <Route
-                    path="/activities"
-                    element={
-                        <ProtectedRoute>
-                            <ComingSoon page="Activities" />
-                        </ProtectedRoute>
-                    }
-                />
                 <Route
                     path="/reports"
                     element={

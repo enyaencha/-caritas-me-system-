@@ -6,6 +6,7 @@ const Beneficiary = require('./Beneficiary');
 const Program = require('./Program');
 const ProgramCategory = require('./ProgramCategory');
 const ProgramIndicator = require('./ProgramIndicator');
+const Activity = require('./Activity');
 
 // Program belongs to ProgramCategory
 Program.belongsTo(ProgramCategory, {
@@ -32,9 +33,23 @@ ProgramIndicator.belongsTo(Program, {
     as: 'program'
 });
 
+// Activity belongs to Program
+Activity.belongsTo(Program, {
+    foreignKey: 'program_id',
+    as: 'program'
+});
+
+// Program has many Activities
+Program.hasMany(Activity, {
+    foreignKey: 'program_id',
+    as: 'activities',
+    onDelete: 'CASCADE'
+});
+
 module.exports = {
     Beneficiary,
     Program,
     ProgramCategory,
-    ProgramIndicator
+    ProgramIndicator,
+    Activity
 };
