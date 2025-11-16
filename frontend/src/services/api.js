@@ -110,6 +110,30 @@ export const programAPI = {
 };
 
 // =====================================================
+// ACTIVITY API
+// =====================================================
+
+export const activityAPI = {
+    // Get all activities with filters
+    getAll: (params) => api.get('/activities', { params }),
+
+    // Get activity by ID
+    getById: (id) => api.get(`/activities/${id}`),
+
+    // Create new activity
+    create: (data) => api.post('/activities', data),
+
+    // Update activity
+    update: (id, data) => api.put(`/activities/${id}`, data),
+
+    // Delete activity
+    delete: (id) => api.delete(`/activities/${id}`),
+
+    // Get statistics
+    getStats: (params) => api.get('/activities/stats', { params })
+};
+
+// =====================================================
 // AUTH API
 // =====================================================
 
